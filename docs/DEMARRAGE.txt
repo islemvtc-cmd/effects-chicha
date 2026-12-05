@@ -1,0 +1,65 @@
+Effects chicha • Windows x64 • 1.0.4
+
+DÉMARRER
+Extrayez tout le ZIP vers un dossier et lancez Effects chicha.exe
+depuis le dossier extrait. Le moteur .NET est inclus.
+Si l'application signale que WebView2 est manquant, installez
+Microsoft Edge WebView2 Evergreen depuis la page officielle :
+https://developer.microsoft.com/microsoft-edge/webview2/
+Le programme d'application n'est pas signé.
+
+TABLE DJ
+Branchez une sortie ligne de la table DJ (REC OUT, BOOTH ou LINE selon
+le matériel) sur une véritable entrée ligne du PC. Un câble AUX jack
+3,5 mm convient lorsque les deux appareils ont les bonnes prises et
+que celle du PC est bien une entrée ligne. Si le PC n'a qu'une prise
+casque ou un connecteur casque/micro combiné, utilisez une interface
+audio USB avec entrée ligne, stéréo si vous avez deux canaux.
+Choisissez l'entrée ligne ou l'interface USB dans Entrée audio, puis
+cliquez sur Activer l'entrée. Le vumètre indique le signal reçu.
+
+SON JOUÉ SUR LE PC
+Dans le même menu, choisissez la sortie Windows (haut-parleurs,
+casque ou HDMI) utilisée par le lecteur ou le logiciel DJ. Cliquez sur
+Activer l'entrée. Le logiciel analyse le mix envoyé vers cette sortie.
+Vous pouvez aussi choisir le microphone dans la liste des entrées.
+Le signal est analysé localement, sans être enregistré ou retransmis.
+
+PROJECTION
+Branchez l’écran HDMI. Si la projection est grisée, cliquez sur
+Étendre l’affichage ou utilisez Win+P puis Étendre dans Windows.
+Effects chicha sélectionne automatiquement un écran externe et donne
+la priorité à la sortie HDMI. Cliquez sur
+Projeter sur cet écran. La touche Échap ferme la projection.
+Si la TV coupe un bord, cliquez sur Calibrer l’écran et affichez la mire.
+Réglez Haut, Droite, Bas et Gauche jusqu’à voir les quatre coins,
+puis masquez la mire. Le cadrage est mémorisé par écran.
+Les fonds, effets, polices et textes se règlent depuis le PC.
+Les six raccourcis conservés sont 1, 3, 5, 7, 9 et 0. Les huit
+nouveaux sont E, M, A, V, S, B, P et Y, dans l’ordre du panneau.
+Les effets s’arrêtent en l’absence de signal. Écouter le rythme
+de démo joue un signal de test. Couper le rythme arrête la démo.
+Les visuels sont calculés jusqu’à 60 images par seconde, selon
+l’écran et les performances du PC.
+Le bouton en haut permet de passer du mode sombre au mode clair.
+
+ANNONCES
+Importez vos photos et réglez leur durée (5 secondes par défaut).
+Activez Annonces pour afficher les photos en boucle sur la projection.
+Désactivez Annonces pour revenir immédiatement au visuel sonore.
+Les photos chargées sont conservées pendant la session.
+
+PERSONNALISATION
+Glissez le titre ou le sous-titre à la souris dans l’aperçu.
+Réinitialiser la position replace les deux textes au réglage de départ.
+Sous Arrière-plan, cliquez sur Parcourir… pour appliquer une photo du PC.
+La photo et les positions sont mémorisées sur ce PC.
+
+EFFETS ET SOURCES
+Butterchurn 2.6.7 par Jordan Berg, sous licence MIT.
+Preset « Wanderer in Curved Space » par _Aderrasi, mix Geiss,
+converti par le projet butterchurn-presets (licence MIT).
+https://github.com/jberg/butterchurn
+https://github.com/jberg/butterchurn-presets
+La scène Butterchurn utilise WebGL2 lorsqu’il est disponible.
+Le spectrographe de style AudioMotion est un rendu propre à Effects chicha.

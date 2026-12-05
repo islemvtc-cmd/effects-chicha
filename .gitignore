@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/__pycache__/
+/artifacts/
+/build/
+*.user
+*.pfx
+*.p12
+*.key
+.env

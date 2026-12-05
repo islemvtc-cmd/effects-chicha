@@ -1,0 +1,9 @@
+Effects chicha — Conditions d’utilisation et d’installation
+
+L’installation copie Effects chicha et ses composants dans le dossier utilisateur indiqué dans l’assistant. Elle ajoute une entrée de désinstallation dans Windows. Les raccourcis sont créés selon les cases choisies à la fin de l’installation.
+
+Effects chicha utilise le signal audio choisi dans l’application pour animer la projection. L’analyse se fait sur l’ordinateur. Utilisez des photos et des contenus que vous êtes autorisé à afficher.
+
+Les composants tiers restent soumis à leurs propres licences. Les notices fournies figurent dans le dossier Licences de l’application installée.
+
+Cochez la case d’acceptation si vous souhaitez continuer l’installation.

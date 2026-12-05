@@ -1,0 +1,40 @@
+name: Build Windows installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NSIS
+        run: choco install nsis --version=3.11 --yes --no-progress
+      - name: Compile the application from source
+        run: dotnet publish src/EffectsChicha/EffectsChicha.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/publish
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          python scripts/package-windows.py artifacts/publish artifacts/portable
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Get-ChildItem artifacts/portable -Filter *.zip | Select-Object -First 1
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          python installer/build-installer.py --zip $archive.FullName --makensis $compiler --output artifacts/installers
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: effects-chicha-installer-unsigned
+          path: artifacts/installers/*/*
+          if-no-files-found: error

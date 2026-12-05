@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Effects chicha</title>
+<link rel="stylesheet" href="app.css"><style id="calibration-css"> .projection-shell{position:relative;overflow:hidden;background:#050509}
+.projection-frame{position:absolute;background:#050509 center/cover no-repeat;inset:0;overflow:hidden}
+.projection-frame canvas{display:block;width:100%;height:100%}
+.projection-frame.keep-proportions canvas{object-fit:contain}
+.projection-frame .announcement-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.projection-frame.crop-photos .announcement-photo{object-fit:cover}
+.projection-frame.calibration-test::after{content:"";position:absolute;z-index:5;pointer-events:none;inset:0;border:4px solid #fff;box-shadow:inset 0 0 0 2px #14141e;background:linear-gradient(90deg,transparent 49.8%,#fff 49.8%,#fff 50.2%,transparent 50.2%),linear-gradient(0deg,transparent 49.7%,#fff 49.7%,#fff 50.3%,transparent 50.3%);opacity:.88}
+.projection-frame.calibration-test::before{content:"";position:absolute;z-index:6;pointer-events:none;inset:5px;background:
+ conic-gradient(from 180deg at 18px 18px,#35ffad 0deg 90deg,transparent 90deg) top left,
+ conic-gradient(from 270deg at calc(100% - 18px) 18px,#35ffad 0deg 90deg,transparent 90deg) top right,
+ conic-gradient(from 90deg at 18px calc(100% - 18px),#35ffad 0deg 90deg,transparent 90deg) bottom left,
+ conic-gradient(from 0deg at calc(100% - 18px) calc(100% - 18px),#35ffad 0deg 90deg,transparent 90deg) bottom right;background-size:37px 37px;background-repeat:no-repeat}
+.calibration-panel{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.calibration-panel[hidden]{display:none}
+.edges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin:9px 0}
+.edges label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+.edges input{grid-column:span 2;width:100%;accent-color:var(--accent)}
+.stage .movable-text{cursor:grab}.stage .dragging-text{cursor:grabbing}.stage .projection-frame{touch-action:none}.mode kbd{text-transform:uppercase}#browseBackground{margin-bottom:10px}#backgroundStatus:empty{display:none}</style></head>
+<body><header><h1>Effects chicha</h1><div class="top-tools"><span>Logiciel Windows</span><button id="theme" type="button" aria-pressed="false">Mode clair</button></div></header>
+<main><section><div class="top"><h2>Projection salle</h2><span class="muted" id="active"></span></div>
+<div class="stage projection-shell" id="stage" role="img" aria-label="Aperçu de la projection Effects chicha"><div class="projection-frame" id="projectionFrame"></div></div>
+<div class="controls"><button id="audio" class="primary" type="button" aria-pressed="false">Écouter le rythme de démo</button><button type="button" id="full">Plein écran</button><label class="screen-label">Écran de projection <select id="screen" disabled><option>Recherche de l’écran externe…</option></select></label><button type="button" id="pop">Projeter sur cet écran</button><button type="button" id="calibrate" aria-expanded="false" aria-controls="calibrationPanel">Calibrer l’écran</button><button type="button" id="extendScreens" hidden>Étendre l’affichage</button><button type="button" id="refreshScreens">Actualiser les écrans</button><span id="screenHint" class="screen-hint" aria-live="polite"></span></div>
+<p class="muted details" id="status" role="status">Choisis l’écran de la salle et ouvre la projection. Échap ferme la projection.</p>
+<div class="calibration-panel" id="calibrationPanel" hidden>
+<h2>Cadrage de la projection</h2>
+<p class="muted">Affiche la mire puis règle chaque bord jusqu’à voir les quatre coins sur l’écran de la salle.</p>
+<div class="edges" id="edges"></div>
+<label class="switch"><input id="keepRatio" type="checkbox"> Garder les proportions du visuel (bandes possibles)</label>
+<label class="switch"><input id="cropPhotos" type="checkbox"> Remplir l’écran avec les photos (recadrage possible)</label>
+<div class="controls"><button type="button" id="gridButton" aria-pressed="false">Afficher la mire</button>
+<button type="button" id="resetFrame">Rétablir plein cadre</button></div>
+</div><div class="settings">
+<fieldset><legend>Texte à l’écran</legend>
+<label class="field">Titre principal<input id="titleText" maxlength="60" value="Effects chicha"></label>
+<label class="field">Sous-titre<input id="subtitleText" maxlength="60" value=""></label>
+<label class="field">Police<select id="font"></select></label>
+<label class="field">Taille du texte <output id="textSize">100 %</output><input id="zoom" type="range" min="60" max="140" value="100"></label>
+<label class="field">Couleur du titre<input id="titleColor" type="color" value="#fff7fd"></label><p class="muted">Glisse le titre ou le sous-titre dans l’aperçu.</p><button id="resetText" type="button">Réinitialiser la position</button></fieldset>
+<fieldset><legend>Entrée audio</legend>
+<label class="field">Périphérique audio Windows<select id="source"><option value="in:">Entrée Windows par défaut</option></select></label>
+<div class="controls"><button id="capture" type="button">Activer l’entrée</button><button id="refresh" type="button">Actualiser</button></div>
+<label class="field" for="meter">Niveau du signal <meter id="meter" min="0" max="1" low=".1" high=".75" optimum=".45" value="0"></meter></label>
+<p class="muted audio-status" id="inputStatus" role="status">Choisis une entrée physique (micro, ligne, USB) ou une sortie en cours de lecture sur le PC.</p>
+<small>Le son capté anime les effets. Il n’est pas renvoyé vers les enceintes.</small></fieldset>
+<fieldset class="announcements"><legend>Annonces</legend>
+<label class="field">Importer des photos <input id="announcementFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp" multiple></label>
+<ul class="queue" id="announcementQueue" aria-label="Ordre de diffusion"></ul>
+<button id="announcementToggle" class="primary" type="button" aria-pressed="false" disabled>Activer les annonces</button>
+<p id="announcementState" class="muted" role="status">Importe une ou plusieurs photos. Durée par défaut : 5 secondes par photo.</p>
+</fieldset>
+</div></section>
+<aside><h2>Arrière-plan</h2><div class="backdrops" id="backdrops"></div><button id="browseBackground" type="button">Parcourir…</button><input id="backgroundFile" type="file" accept="image/*" hidden><p id="backgroundStatus" class="muted details" role="status"></p><h2>Effets audio</h2><div class="modes" id="modes"></div>
+<div class="range"><label for="level">Intensité des effets</label><output id="value" for="level">90 %</output><input id="level" type="range" min="0" max="140" value="90"></div>
+<p class="details muted" id="details"></p>
+</aside></main>
+<script src="assets/vendor/butterchurn.min.js"></script>
+<script src="assets/vendor/butterchurn-preset.js"></script>
+<script src="effects-chicha.js"></script>
+</body>
+</html>
