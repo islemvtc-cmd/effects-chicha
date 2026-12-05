@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v5
@@ -20,19 +20,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install NSIS
-        run: choco install nsis --version=3.11 --yes --no-progress
+      - name: Install NSIS with x64 stubs
+        run: |
+          nsis_dir="$RUNNER_TEMP/nsis"
+          mkdir -p "$nsis_dir"
+          cd "$nsis_dir"
+          packages=https://deb.debian.org/debian/pool/main/n/nsis
+          curl --fail --silent --show-error --location "$packages/nsis-common_3.11-1_all.deb" --output common.deb
+          curl --fail --silent --show-error --location "$packages/nsis_3.11-1_amd64.deb" --output compiler.deb
+          printf '%s\n' \
+            '103a3284c1a5356efa0aba90fdfc391c3cde8e7df8726377cef0f98471584047  common.deb' \
+            'e6eb6ffb70f0df09e95dedb2d2cf55ad3c2679f7c2ae357d0c00cc4c83178690  compiler.deb' | sha256sum --check
+          dpkg-deb --extract common.deb .
+          dpkg-deb --extract compiler.deb .
+          echo "NSISDIR=$nsis_dir/usr/share/nsis" >> "$GITHUB_ENV"
+          echo "$nsis_dir/usr/bin" >> "$GITHUB_PATH"
       - name: Compile the application from source
         run: dotnet publish src/EffectsChicha/EffectsChicha.csproj --configuration Release --runtime win-x64 --self-contained true --output artifacts/publish
       - name: Build the installer
-        shell: pwsh
         run: |
           python scripts/package-windows.py artifacts/publish artifacts/portable
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $archive = Get-ChildItem artifacts/portable -Filter *.zip | Select-Object -First 1
-          $compiler = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
-          python installer/build-installer.py --zip $archive.FullName --makensis $compiler --output artifacts/installers
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          archives=(artifacts/portable/*.zip)
+          python installer/build-installer.py --zip "${archives[0]}" --output artifacts/installers
       - uses: actions/upload-artifact@v4
         with:
           name: effects-chicha-installer-unsigned
